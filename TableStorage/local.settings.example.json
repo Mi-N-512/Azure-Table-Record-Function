@@ -1,8 +1,9 @@
 {
   "IsEncrypted": false,
   "Values": {
-    "AzureWebJobsStorage": "REPLACE_WITH_LOCAL_CONFIGURATION",
+    "AzureWebJobsStorage": "",
     "FUNCTIONS_WORKER_RUNTIME": "dotnet",
+    "TableName": "",
     "FUNCTIONS_INPROC_NET8_ENABLED": "1"
   }
 }

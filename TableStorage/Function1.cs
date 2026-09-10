@@ -37,9 +37,9 @@ namespace TableStorage
                 Name = name,
                 Description = description
             };
-            string connectionnString = Environment.GetEnvironmentVariable("AzureWebJobsStorage");
+            string connectionnString = FunctionStorageSettings.Require("AzureWebJobsStorage");
             var serviceClient = new TableServiceClient(connectionnString);
-            var tableClient = serviceClient.GetTableClient("mytable");
+            var tableClient = serviceClient.GetTableClient(FunctionStorageSettings.Require("TableName"));
             await tableClient.CreateIfNotExistsAsync();
             await tableClient.AddEntityAsync(data);
             return new OkObjectResult("Data input successful");
